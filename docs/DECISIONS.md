@@ -1,0 +1,1 @@
+<!-- Función de este md: ADRs breves (por qué SQLite, por qué Zod, etc.-->
