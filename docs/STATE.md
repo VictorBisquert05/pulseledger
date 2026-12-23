@@ -2,9 +2,9 @@
 
 # Estado Actual — PulseLedger
 
-- **Fase actual:** Fase 1 — Dominio
-- **Último commit:** (pendiente de commit tras micro-tareas de dominio)
-- **Estado del repositorio:** Micro-tarea 1 de Fase 1 completada (`typecheck`, `lint` y `test` en verde con 24 tests).
+- **Fase actual:** Fase 2 — Persistencia con SQLite + Drizzle (Fase 1 completada)
+- **Último commit:** (pendiente de commit tras cierre de Fase 1)
+- **Estado del repositorio:** Fase 1 — Dominio completada con éxito (`typecheck`, `lint`, `test` con 39 tests unitarios/integración en verde, y `build` compilado correctamente).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
@@ -14,15 +14,18 @@
   - Calidad y testing (`eslint.config.mjs`, `.prettierrc`, `vitest.config.ts`).
   - Estructura base de arquitectura (`src/domain/`, `src/application/`, `src/infrastructure/` con `.gitkeep`, y `src/interfaces/http/`).
   - Servidor Express mínimo (`app.ts`, `server.ts`) con `GET /health` y test de integración en Vitest (`tests/interfaces/http/health.test.ts`).
-- [x] **Fase 1 — Dominio (Micro-tarea 1):**
+- [x] **Fase 1 — Dominio:**
   - Primitivas de moneda, importes en céntimos y fechas (`src/domain/money.ts`).
   - Conversión segura decimal a céntimos (`decimalToCents`) evitando multiplicaciones flotantes directas.
   - Entidad `Transaction`, esquemas Zod y factoría `createTransaction` (`src/domain/transaction.ts`).
   - Eliminación de `src/domain/.gitkeep`.
-  - Tests unitarios en `tests/domain/money.test.ts` y `tests/domain/transaction.test.ts`.
+  - Entidad `Subscription`, esquemas de validación Zod, factoría `createSubscription` y helper `getMonthlyEquivalentCents` (`src/domain/subscription.ts`).
+  - Cálculo de balance mensual puro con validación estricta de divisas y meses (`src/domain/monthly-balance.ts`).
+  - Punto de entrada público de dominio (`src/domain/index.ts`).
+  - Tests unitarios completos en `tests/domain/money.test.ts`, `tests/domain/transaction.test.ts`, `tests/domain/subscription.test.ts` y `tests/domain/monthly-balance.test.ts`.
 
 ## Siguiente micro-tarea
-- [ ] **Fase 1 — Dominio (Micro-tarea 2):** Creación de la entidad base `Subscription`, esquemas de validación Zod y helper de cálculo mensual equivalente en `src/domain/subscription.ts`, junto a sus tests unitarios en `tests/domain/subscription.test.ts`.
+- [ ] Iniciar **Fase 2 — Persistencia**: configuración de Drizzle ORM y SQLite, diseño de esquemas de base de datos, migraciones y repositorios CRUD.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.
