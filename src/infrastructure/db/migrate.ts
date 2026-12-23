@@ -1,13 +1,13 @@
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
-import { db } from './client.js';
+import { AppDatabase, getDb } from './client.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export async function runMigrations(): Promise<void> {
-  // Path to migrations folder relative to compiled or source file
+export function runMigrations(targetDb: AppDatabase = getDb()): void {
   const migrationsFolder = path.resolve(__dirname, '../../../drizzle');
-  migrate(db, { migrationsFolder });
+  migrate(targetDb, { migrationsFolder });
 }
+

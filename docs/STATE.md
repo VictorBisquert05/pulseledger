@@ -25,8 +25,9 @@
   - Tests unitarios completos en `tests/domain/money.test.ts`, `tests/domain/transaction.test.ts`, `tests/domain/subscription.test.ts` y `tests/domain/monthly-balance.test.ts`.
 
 ## Siguiente micro-tarea
-- [x] **Fase 2 — Persistencia**: Configuración de Drizzle ORM y SQLite, puertos de aplicación, esquemas de base de datos y migración inicial (Micro-tarea 2.1 completada).
-- [ ] Siguiente micro-tarea: **Micro-tarea 2.2** — Implementación de `SqliteSubscriptionRepository` con tests de integración.
+- [x] **Fase 2 — Persistencia (Micro-tarea 2.1):** Configuración de Drizzle ORM y SQLite, puertos de aplicación (`TransactionRepository`, `SubscriptionRepository`), esquemas de base de datos y migración inicial.
+- [x] **Fase 2 — Persistencia (Micro-tarea 2.2):** Implementación de `SqliteSubscriptionRepository`, helper de pruebas con migraciones (`tests/infrastructure/db-helper.ts`) y tests de integración CRUD + filtros.
+- [ ] Siguiente micro-tarea: **Micro-tarea 2.3** — Implementación de `SqliteTransactionRepository`, tests de integración y cierre de Fase 2.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.
