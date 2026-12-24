@@ -2,6 +2,9 @@ import express, { type Express } from 'express';
 import { TransactionRepository, SubscriptionRepository } from '../../application/ports/index.js';
 import { SqliteTransactionRepository, SqliteSubscriptionRepository } from '../../infrastructure/index.js';
 import { notFoundHandler, errorHandler } from './middlewares/error-handler.js';
+import { createTransactionsRouter } from './routes/transactions.routes.js';
+import { createSubscriptionsRouter } from './routes/subscriptions.routes.js';
+import { createReportsRouter } from './routes/reports.routes.js';
 
 export interface AppDependencies {
   transactionRepository?: TransactionRepository;
@@ -14,16 +17,13 @@ export function createApp(deps?: AppDependencies): Express {
   app.use(express.json());
 
   // Resolución perezosa de repositorios por defecto para evitar crear la BD en disco al llamar a createApp() sin dependencias (ej. /health)
-  const _getTransactionRepo = (): TransactionRepository => {
+  const getTransactionRepo = (): TransactionRepository => {
     return deps?.transactionRepository ?? new SqliteTransactionRepository();
   };
 
-  const _getSubscriptionRepo = (): SubscriptionRepository => {
+  const getSubscriptionRepo = (): SubscriptionRepository => {
     return deps?.subscriptionRepository ?? new SqliteSubscriptionRepository();
   };
-  // Uso explícito para evitar warnings de no-used
-  void _getTransactionRepo;
-  void _getSubscriptionRepo;
 
   app.get('/health', (_req, res) => {
     res.status(200).json({
@@ -32,11 +32,17 @@ export function createApp(deps?: AppDependencies): Express {
     });
   });
 
+  // Montaje de rutas REST con repositorios resueltos perezosamente
+  app.use('/transactions', createTransactionsRouter(getTransactionRepo(), getSubscriptionRepo()));
+  app.use('/subscriptions', createSubscriptionsRouter(getSubscriptionRepo()));
+  app.use('/reports', createReportsRouter(getTransactionRepo()));
+
   // Manejador de rutas no encontradas y middleware centralizado de errores
   app.use(notFoundHandler);
   app.use(errorHandler);
 
   return app;
 }
+
 
 

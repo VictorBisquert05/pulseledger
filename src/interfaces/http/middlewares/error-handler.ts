@@ -23,8 +23,9 @@ export function errorHandler(
   err: unknown,
   _req: Request,
   res: Response<ErrorResponseBody>,
-  _next: NextFunction,
+  _next: NextFunction
 ): void {
+  void _next;
   // Manejo de errores de sintaxis JSON en request body (Express bodyParser)
   if (
     err instanceof SyntaxError &&
