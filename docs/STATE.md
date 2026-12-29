@@ -4,7 +4,7 @@
 
 - **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
 - **Último commit:** feat(http): add subscriptions and reports integration tests and complete phase 3
-- **Estado del repositorio:** MT-4.1 completada. `typecheck`, `lint` y `test` en verde (79 tests pasando en 11 suites).
+- **Estado del repositorio:** MT-4.2 completada. `typecheck`, `lint` y `test` en verde (88 tests pasando en 12 suites).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
@@ -36,9 +36,10 @@
   - Actualización de `server.ts` para aplicar migraciones automáticamente al arrancar el servidor real.
 - [x] **Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso):**
   - [x] **MT-4.1:** Dominio de Categorías: Entidad `Category`, `CategoryKindSchema` (`'expense' | 'income' | 'both'`), helper puro `normalizeCategoryName`, esquemas Zod (`CategorySchema`, `CreateCategorySchema`), factoría pura `createCategory` y suite unitaria en `tests/domain/category.test.ts`.
+  - [x] **MT-4.2:** Dominio de Presupuestos: Entidad `Budget`, `BudgetAlertStatusSchema` (`'ok' | 'warning' | 'exceeded'`), esquemas Zod (`BudgetSchema`, `CreateBudgetSchema`, `UpdateBudgetSchema`), factoría pura `createBudget` y suite unitaria en `tests/domain/budget.test.ts`.
 
 ## Siguiente micro-tarea
-- [ ] **MT-4.2 — Dominio: Entidad `Budget` + tests**: crear `src/domain/budget.ts` con `BudgetAlertStatusSchema`, `BudgetSchema`, `CreateBudgetSchema`, factoría pura `createBudget` y tests en `tests/domain/budget.test.ts`.
+- [ ] **MT-4.3 — Dominio: Reglas de evaluación de consumo/alertas + barrel**: crear `src/domain/budget-evaluation.ts` con la lógica pura de cálculo de gasto y estado de alerta, actualizar `src/domain/index.ts` y crear tests en `tests/domain/budget-evaluation.test.ts`.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.
