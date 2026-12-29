@@ -2,9 +2,9 @@
 
 # Estado Actual — PulseLedger
 
-- **Fase actual:** Fase 3 — API REST (Fase 3 completada con éxito)
-- **Último commit:** (api): complete Phase 3 REST API with Express, Zod, error handling, and integration tests
-- **Estado del repositorio:** Fase 3 completada. `typecheck`, `lint` y `test` en verde (70 tests pasando en 10 suites), y `build` compilado correctamente.
+- **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
+- **Último commit:** feat(http): add subscriptions and reports integration tests and complete phase 3
+- **Estado del repositorio:** MT-4.1 completada. `typecheck`, `lint` y `test` en verde (79 tests pasando en 11 suites).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
@@ -34,9 +34,11 @@
   - Routers Express para `/transactions`, `/subscriptions` y `/reports/monthly-balance`.
   - Helper de test HTTP (`test-app-helper.ts`) y suites de integración HTTP completas (`transactions.test.ts`, `subscriptions.test.ts`, `reports.test.ts`).
   - Actualización de `server.ts` para aplicar migraciones automáticamente al arrancar el servidor real.
+- [x] **Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso):**
+  - [x] **MT-4.1:** Dominio de Categorías: Entidad `Category`, `CategoryKindSchema` (`'expense' | 'income' | 'both'`), helper puro `normalizeCategoryName`, esquemas Zod (`CategorySchema`, `CreateCategorySchema`), factoría pura `createCategory` y suite unitaria en `tests/domain/category.test.ts`.
 
 ## Siguiente micro-tarea
-- [ ] Iniciar **Fase 4 — Categorías, presupuestos mensuales y alertas de umbral**.
+- [ ] **MT-4.2 — Dominio: Entidad `Budget` + tests**: crear `src/domain/budget.ts` con `BudgetAlertStatusSchema`, `BudgetSchema`, `CreateBudgetSchema`, factoría pura `createBudget` y tests en `tests/domain/budget.test.ts`.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.
@@ -45,7 +47,5 @@
 - `decimalToCents` descompone las partes entera y decimal en cadena (`string`) y las convierte con `parseInt` y padding, sin multiplicaciones de coma flotante.
 - Se eligió `better-sqlite3` con `drizzle-orm` y puertos asíncronos (`Promise<...>`) en `src/application/ports/` para facilitar una futura migración limpia a PostgreSQL.
 - `getDb()` en `src/infrastructure/db/client.ts` es perezoso para evitar creación de ficheros SQLite en disco durante tests en memoria (`:memory:`).
-
-
-
+- `normalizeCategoryName` colapsa múltiples espacios internos y convierte a minúsculas (`trim().replace(/\s+/g, ' ').toLowerCase()`) para garantizar unicidad y comparaciones limpias sin importar el casing ni espacios accidentales.
 
