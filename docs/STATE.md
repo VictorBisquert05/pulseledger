@@ -3,7 +3,7 @@
 # Estado Actual — PulseLedger
 
 - **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
-- **Último commit:** feat(domain): add budget evaluation rules, alert thresholds, and unit tests
+- **Último commit:** feat(application): fix budget evaluation edge cases, add ConflictError, and repository ports
 - **Estado del repositorio:** MT-4.3 y MT-4.4 completadas. `typecheck`, `lint` y `test` en verde (95 tests pasando en 13 suites).
 
 ## Completado

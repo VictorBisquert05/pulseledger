@@ -13,6 +13,7 @@ dist/
 *.sqlite
 *.sqlite3
 *.sqlite-journal
+./data/pulseledger.db
 
 # Testing & Coverage
 coverage/
@@ -21,6 +22,3 @@ coverage/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-# Drizzle
-./data/pulseledger.db
