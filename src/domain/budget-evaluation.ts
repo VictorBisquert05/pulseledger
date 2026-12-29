@@ -1,4 +1,4 @@
-import { Budget, BudgetAlertStatus } from './budget.js';
+import { Budget, BudgetAlertStatus, BudgetSchema } from './budget.js';
 import { Category, CategorySchema, normalizeCategoryName } from './category.js';
 import { Transaction, TransactionSchema } from './transaction.js';
 
@@ -38,48 +38,49 @@ export function evaluateBudget(
   category: Category,
   transactions: readonly Transaction[]
 ): BudgetEvaluation {
+  const validatedBudget = BudgetSchema.parse(budget);
   const validatedCategory = CategorySchema.parse(category);
   const validatedTransactions = transactions.map((tx) => TransactionSchema.parse(tx));
 
   let spentCents = 0;
 
   for (const tx of validatedTransactions) {
-    if (tx.currency !== budget.currency) {
+    if (tx.currency !== validatedBudget.currency) {
       throw new Error(
-        `Conflicto de divisa: la transacción ${tx.id} tiene moneda '${tx.currency}', pero el presupuesto tiene '${budget.currency}'.`
+        `Conflicto de divisa: la transacción ${tx.id} tiene moneda '${tx.currency}', pero el presupuesto tiene '${validatedBudget.currency}'.`
       );
     }
 
     // Solo se computan gastos del mes del presupuesto y de la categoría normalizada
     if (
       tx.type === 'expense' &&
-      tx.occurredAt.startsWith(budget.yearMonth) &&
+      tx.occurredAt.startsWith(validatedBudget.yearMonth) &&
       normalizeCategoryName(tx.category) === validatedCategory.normalizedName
     ) {
       spentCents += tx.amountCents;
     }
   }
 
-  const remainingCents = budget.amountCents - spentCents;
-  const overspentCents = Math.max(0, spentCents - budget.amountCents);
+  const remainingCents = validatedBudget.amountCents - spentCents;
+  const overspentCents = Math.max(0, spentCents - validatedBudget.amountCents);
   
   // Porcentaje con 2 decimales para representación (ej. 85.45)
-  const usagePercent = Math.round((spentCents * 10000) / budget.amountCents) / 100;
+  const usagePercent = Math.round((spentCents * 10000) / validatedBudget.amountCents) / 100;
 
-  const isOverBudget = spentCents > budget.amountCents;
+  const isOverBudget = spentCents > validatedBudget.amountCents;
   const isThresholdReached =
-    spentCents >= budget.amountCents ||
-    spentCents * 100 >= budget.amountCents * budget.warningThresholdPercent;
+    spentCents >= validatedBudget.amountCents ||
+    spentCents * 100 >= validatedBudget.amountCents * validatedBudget.warningThresholdPercent;
 
   let alertStatus: BudgetAlertStatus = 'ok';
-  if (spentCents >= budget.amountCents) {
+  if (spentCents >= validatedBudget.amountCents) {
     alertStatus = 'exceeded';
   } else if (isThresholdReached) {
     alertStatus = 'warning';
   }
 
   return {
-    budget,
+    budget: validatedBudget,
     category: validatedCategory,
     spentCents,
     remainingCents,
@@ -125,7 +126,10 @@ export function evaluateMonthlyBudgets(
       throw new Error(`Categoría con ID '${budget.categoryId}' no encontrada para evaluar el presupuesto.`);
     }
 
-    const evaluation = evaluateBudget(budget, category, transactions);
+    // Filtrar previamente las transacciones que coinciden con la moneda del presupuesto para evitar falsos conflictos
+    const budgetTransactions = transactions.filter((tx) => tx.currency === budget.currency);
+
+    const evaluation = evaluateBudget(budget, category, budgetTransactions);
     items.push(evaluation);
 
     totalBudgetedCents += budget.amountCents;

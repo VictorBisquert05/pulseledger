@@ -22,3 +22,10 @@ export class ValidationError extends AppError {
     super(message, 'VALIDATION_ERROR');
   }
 }
+
+export class ConflictError extends AppError {
+  constructor(message: string) {
+    super(message, 'CONFLICT');
+  }
+}
+

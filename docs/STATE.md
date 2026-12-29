@@ -3,8 +3,8 @@
 # Estado Actual — PulseLedger
 
 - **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
-- **Último commit:** feat(domain): add budget entity, validation schemas, and unit tests
-- **Estado del repositorio:** MT-4.3 completada. `typecheck`, `lint` y `test` en verde (94 tests pasando en 13 suites).
+- **Último commit:** feat(domain): add budget evaluation rules, alert thresholds, and unit tests
+- **Estado del repositorio:** MT-4.3 y MT-4.4 completadas. `typecheck`, `lint` y `test` en verde (95 tests pasando en 13 suites).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
@@ -38,9 +38,10 @@
   - [x] **MT-4.1:** Dominio de Categorías: Entidad `Category`, `CategoryKindSchema` (`'expense' | 'income' | 'both'`), helper puro `normalizeCategoryName`, esquemas Zod (`CategorySchema`, `CreateCategorySchema`), factoría pura `createCategory` y suite unitaria en `tests/domain/category.test.ts`.
   - [x] **MT-4.2:** Dominio de Presupuestos: Entidad `Budget`, `BudgetAlertStatusSchema` (`'ok' | 'warning' | 'exceeded'`), esquemas Zod (`BudgetSchema`, `CreateBudgetSchema`, `UpdateBudgetSchema`), factoría pura `createBudget` y suite unitaria en `tests/domain/budget.test.ts`.
   - [x] **MT-4.3 — Dominio: Reglas de evaluación de consumo/alertas + barrel**: crear `src/domain/budget-evaluation.ts` con la lógica pura de cálculo de gasto y estado de alerta, actualizar `src/domain/index.ts` y crear tests en `tests/domain/budget-evaluation.test.ts`.
+  - [x] **MT-4.4:** Puertos de Aplicación y Errores: Añadida clase `ConflictError` (`code: 'CONFLICT'`) en `src/application/errors.ts`, creados los puertos `CategoryRepository` y `BudgetRepository` en `src/application/ports/` y exportados en el barrel.
 
 ## Siguiente micro-tarea
-- [ ] **MT-4.4 — Aplicación: `ConflictError` y puertos de repositorio**: actualizar `src/application/errors.ts` con `ConflictError` y crear puertos `src/application/ports/category-repository.ts` y `src/application/ports/budget-repository.ts`, actualizando `src/application/ports/index.ts`.
+- [ ] **MT-4.5 — Infraestructura: Esquema Drizzle y migración `0001`**: actualizar `src/infrastructure/db/schema.ts` con tablas `categories` y `budgets` y generar la migración Drizzle `0001_*.sql`.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.

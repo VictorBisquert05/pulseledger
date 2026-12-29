@@ -55,7 +55,7 @@ describe('Budget Evaluation & Alarms Rules', () => {
     });
 
     const evalWarning = evaluateBudget(budget, category, [txWarning]);
-    expect(evalWarning.usagePercent).toBe(80.00);
+    expect(evalWarning.usagePercent).toBe(80.0);
     expect(evalWarning.alertStatus).toBe('warning');
     expect(evalWarning.isThresholdReached).toBe(true);
     expect(evalWarning.isOverBudget).toBe(false);
@@ -125,11 +125,7 @@ describe('Budget Evaluation & Alarms Rules', () => {
       occurredAt: '2026-04-10',
     });
 
-    const evaluation = evaluateBudget(budget, category, [
-      txIncome,
-      txOtherMonth,
-      txOtherCategory,
-    ]);
+    const evaluation = evaluateBudget(budget, category, [txIncome, txOtherMonth, txOtherCategory]);
 
     expect(evaluation.spentCents).toBe(0);
     expect(evaluation.alertStatus).toBe('ok');
@@ -186,7 +182,7 @@ describe('Budget Evaluation & Alarms Rules', () => {
       [category, catOcio],
       [txAlimentacion, txOcio],
       '2026-04',
-      'EUR'
+      'EUR',
     );
 
     expect(report.budgetsCount).toBe(2);
@@ -197,5 +193,47 @@ describe('Budget Evaluation & Alarms Rules', () => {
     expect(report.alerts.length).toBe(2);
     expect(report.alerts[0]?.budget.id).toBe(budget.id);
     expect(report.alerts[1]?.budget.id).toBe(budgetOcio.id);
+  });
+
+  it('evaluateMonthlyBudgets filtra por divisa de cada presupuesto para evitar falsos conflictos con transacciones multidiaria/multidivisa', () => {
+    const catUsd = createCategory({
+      name: 'Viajes USD',
+    });
+
+    const budgetUsd = createBudget({
+      categoryId: catUsd.id,
+      yearMonth: '2026-04',
+      amountCents: 50000,
+      currency: 'USD',
+    });
+
+    const txEur = createTransaction({
+      type: 'expense',
+      amountCents: 10000,
+      currency: 'EUR',
+      description: 'Gasto EUR',
+      category: 'Alimentación',
+      occurredAt: '2026-04-10',
+    });
+
+    const txUsd = createTransaction({
+      type: 'expense',
+      amountCents: 20000,
+      currency: 'USD',
+      description: 'Hotel USD',
+      category: 'Viajes USD',
+      occurredAt: '2026-04-10',
+    });
+
+    const reportEur = evaluateMonthlyBudgets(
+      [budget, budgetUsd],
+      [category, catUsd],
+      [txEur, txUsd],
+      '2026-04',
+      'EUR',
+    );
+
+    expect(reportEur.budgetsCount).toBe(1);
+    expect(reportEur.totalSpentCents).toBe(10000);
   });
 });
