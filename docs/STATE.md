@@ -3,8 +3,8 @@
 # Estado Actual — PulseLedger
 
 - **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
-- **Último commit:** feat(http): add subscriptions and reports integration tests and complete phase 3
-- **Estado del repositorio:** MT-4.2 completada. `typecheck`, `lint` y `test` en verde (88 tests pasando en 12 suites).
+- **Último commit:** feat(domain): add budget entity, validation schemas, and unit tests
+- **Estado del repositorio:** MT-4.3 completada. `typecheck`, `lint` y `test` en verde (94 tests pasando en 13 suites).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
@@ -37,9 +37,10 @@
 - [x] **Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso):**
   - [x] **MT-4.1:** Dominio de Categorías: Entidad `Category`, `CategoryKindSchema` (`'expense' | 'income' | 'both'`), helper puro `normalizeCategoryName`, esquemas Zod (`CategorySchema`, `CreateCategorySchema`), factoría pura `createCategory` y suite unitaria en `tests/domain/category.test.ts`.
   - [x] **MT-4.2:** Dominio de Presupuestos: Entidad `Budget`, `BudgetAlertStatusSchema` (`'ok' | 'warning' | 'exceeded'`), esquemas Zod (`BudgetSchema`, `CreateBudgetSchema`, `UpdateBudgetSchema`), factoría pura `createBudget` y suite unitaria en `tests/domain/budget.test.ts`.
+  - [x] **MT-4.3 — Dominio: Reglas de evaluación de consumo/alertas + barrel**: crear `src/domain/budget-evaluation.ts` con la lógica pura de cálculo de gasto y estado de alerta, actualizar `src/domain/index.ts` y crear tests en `tests/domain/budget-evaluation.test.ts`.
 
 ## Siguiente micro-tarea
-- [ ] **MT-4.3 — Dominio: Reglas de evaluación de consumo/alertas + barrel**: crear `src/domain/budget-evaluation.ts` con la lógica pura de cálculo de gasto y estado de alerta, actualizar `src/domain/index.ts` y crear tests en `tests/domain/budget-evaluation.test.ts`.
+- [ ] **MT-4.4 — Aplicación: `ConflictError` y puertos de repositorio**: actualizar `src/application/errors.ts` con `ConflictError` y crear puertos `src/application/ports/category-repository.ts` y `src/application/ports/budget-repository.ts`, actualizando `src/application/ports/index.ts`.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.
