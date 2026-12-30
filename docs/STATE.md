@@ -1,8 +1,8 @@
 # Estado Actual — PulseLedger
 
 - **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
-- **Último commit:** feat(infra): implement SqliteCategoryRepository and integration tests
-- **Estado del repositorio:** MT-4.6 completada. `typecheck`, `lint` y `test` en verde (105 tests pasando en 15 suites, incluyendo `SqliteCategoryRepository`).
+- **Último commit:** feat(infra): implement SqliteBudgetRepository and integration tests 4.7
+- **Estado del repositorio:** MT-4.7 completada. `typecheck`, `lint` y `test` en verde (115 tests pasando en 16 suites, incluyendo `SqliteBudgetRepository`).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
@@ -22,9 +22,10 @@
   - [x] **MT-4.4:** Puertos de Aplicación y Errores (`ConflictError`, `CategoryRepository`, `BudgetRepository`).
   - [x] **MT-4.5:** Infraestructura: Esquema Drizzle y migración `0001`.
   - [x] **MT-4.6:** Infraestructura: Repositorio SQLite de Categorías (`SqliteCategoryRepository` implementando `CategoryRepository`).
+  - [x] **MT-4.7:** Infraestructura: Repositorio SQLite de Presupuestos (`SqliteBudgetRepository` implementando `BudgetRepository`).
 
 ## Siguiente micro-tarea
-- [ ] **MT-4.7 — Infraestructura: Repositorio SQLite de Presupuestos**: implementar `SqliteBudgetRepository` implementando el puerto `BudgetRepository`.
+- [ ] **MT-4.8 — Casos de uso de Categorías**: crear comandos y consultas de categorías (`createCategory`, `getCategories`, `updateCategory`, `deleteCategory`).
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.
@@ -35,6 +36,7 @@
 - `getDb()` en `src/infrastructure/db/client.ts` es perezoso para evitar creación de ficheros SQLite en disco durante tests en memoria (`:memory:`).
 - `normalizeCategoryName` colapsa múltiples espacios internos y convierte a minúsculas (`trim().replace(/\s+/g, ' ').toLowerCase()`) para garantizar unicidad y comparaciones limpias sin importar el casing ni espacios accidentales.
 - `SqliteCategoryRepository` mapea de forma robusta las entidades de dominio y filas de Drizzle, soportando filtros por `kind`, búsqueda por `normalizedName` y restricciones de unicidad a nivel de base de datos.
+- `SqliteBudgetRepository` implementa completamente `BudgetRepository`, soportando creación, búsqueda por ID, búsqueda por tupla `(categoryId, yearMonth, currency)`, listado filtrado por `categoryId`, `yearMonth` o `currency`, actualizaciones, borrado, verificación `existsByCategoryId` y restricción de clave foránea `ON DELETE RESTRICT` con categorías.
 
 
 
