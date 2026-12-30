@@ -1,8 +1,8 @@
 # Estado Actual — PulseLedger
 
 - **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
-- **Último commit:** "feat(application): implement budget use cases and unit tests"
-- **Estado del repositorio:** MT-4.9 completada. `typecheck`, `lint` y `test` en verde (132 tests pasando en 18 suites, incluyendo casos de uso de presupuestos).
+- **Último commit:** "feat(application): implement monthly budget evaluation use case and tests"
+- **Estado del repositorio:** MT-4.10 completada. `typecheck`, `lint` y `test` en verde (134 tests pasando en 19 suites, incluyendo evaluación de presupuestos y alertas).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
@@ -25,9 +25,10 @@
   - [x] **MT-4.7:** Infraestructura: Repositorio SQLite de Presupuestos (`SqliteBudgetRepository` implementando `BudgetRepository`).
   - [x] **MT-4.8:** Casos de uso de Categorías (`createCategoryUseCase`, `listCategoriesUseCase`, `getCategoryByIdUseCase`, `updateCategoryUseCase`, `deleteCategoryUseCase` con validación de duplicados y presupuestos asociados).
   - [x] **MT-4.9:** Casos de uso de Presupuestos (`createBudgetUseCase`, `listBudgetsUseCase`, `getBudgetByIdUseCase`, `updateBudgetUseCase`, `deleteBudgetUseCase` con validación de existencia de categoría, unicidad de tupla `(categoryId, yearMonth, currency)`, filtros y borrado).
+  - [x] **MT-4.10:** Caso de uso de evaluación de presupuestos mensuales y alertas (`evaluateMonthlyBudgetsUseCase` con filtrado estricto por divisa y tests unitarios).
 
 ## Siguiente micro-tarea
-- [ ] **MT-4.10 — Controladores y Endpoints HTTP de Presupuestos**: implementar validadores HTTP, controladores Express, rutas y tests de integración HTTP para presupuestos y alertas.
+- [ ] **MT-4.11 — Controladores y Endpoints HTTP de Presupuestos y Alertas**: implementar validadores HTTP, controladores Express, rutas y tests de integración HTTP para presupuestos y alertas.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.
@@ -41,6 +42,8 @@
 - `SqliteBudgetRepository` implementa completamente `BudgetRepository`, soportando creación, búsqueda por ID, búsqueda por tupla `(categoryId, yearMonth, currency)`, listado filtrado por `categoryId`, `yearMonth` o `currency`, actualizaciones, borrado, verificación `existsByCategoryId` y restricción de clave foránea `ON DELETE RESTRICT` con categorías.
 - Casos de uso de Categorías implementados en `src/application/use-cases/categories.ts`, exportados a través de `src/application/use-cases/index.ts` y `src/application/index.ts`, con tests unitarios robustos con repositorios en memoria (`InMemoryCategoryRepository`, `InMemoryBudgetRepository`) cubriendo creación, duplicados (`ConflictError` / `409`), filtrado por `kind`, control de borrado bloqueado por presupuestos asociados y casos de no encontrado (`NotFoundError` / `404`).
 - Casos de uso de Presupuestos implementados en `src/application/use-cases/budgets.ts`, exportados en `src/application/use-cases/index.ts` y `src/application/index.ts`, con tests unitarios en `tests/application/budgets-use-cases.test.ts` cubriendo creación, validación de existencia de categoría (`NotFoundError` / `404`), unicidad de tupla `(categoryId, yearMonth, currency)` (`ConflictError` / `409`), filtros, actualización con revalidación y borrado.
+- Caso de uso de evaluación de presupuestos implementado en `src/application/use-cases/budget-evaluation.ts`, exportado en `src/application/use-cases/index.ts` y `src/application/index.ts`, con tests unitarios en `tests/application/budget-evaluation-use-case.test.ts` cubriendo estados (`ok`, `warning`, `exceeded`), presupuestos sin gasto, divisas mixtas excluidas y categorías sin presupuesto.
+
 
 
 
