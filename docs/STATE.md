@@ -1,8 +1,8 @@
 # Estado Actual — PulseLedger
 
 - **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
-- **Último commit:** feat(infra): add categories and budgets drizzle schema and migration 0001
-- **Estado del repositorio:** MT-4.5 completada. `typecheck`, `lint` y `test` en verde (96 tests pasando en 14 suites, incluyendo test de verificación de migraciones `0000` y `0001`).
+- **Último commit:** feat(infra): implement SqliteCategoryRepository and integration tests
+- **Estado del repositorio:** MT-4.6 completada. `typecheck`, `lint` y `test` en verde (105 tests pasando en 15 suites, incluyendo `SqliteCategoryRepository`).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
@@ -20,10 +20,11 @@
   - [x] **MT-4.2:** Dominio de Presupuestos (`Budget`, `BudgetAlertStatusSchema`, esquemas y `createBudget`).
   - [x] **MT-4.3:** Dominio: Reglas de evaluación de consumo/alertas (`src/domain/budget-evaluation.ts`).
   - [x] **MT-4.4:** Puertos de Aplicación y Errores (`ConflictError`, `CategoryRepository`, `BudgetRepository`).
-  - [x] **MT-4.5 — Infraestructura: Esquema Drizzle y migración `0001`**: tablas `categories` y `budgets` en `src/infrastructure/db/schema.ts`, migración SQLite `0001_dizzy_magik.sql` generada con éxito y test de verificación de migraciones.
+  - [x] **MT-4.5:** Infraestructura: Esquema Drizzle y migración `0001`.
+  - [x] **MT-4.6:** Infraestructura: Repositorio SQLite de Categorías (`SqliteCategoryRepository` implementando `CategoryRepository`).
 
 ## Siguiente micro-tarea
-- [ ] **MT-4.6 — Infraestructura: Repositorio SQLite de Categorías**: implementar `SqliteCategoryRepository` implementando el puerto `CategoryRepository`.
+- [ ] **MT-4.7 — Infraestructura: Repositorio SQLite de Presupuestos**: implementar `SqliteBudgetRepository` implementando el puerto `BudgetRepository`.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.
@@ -33,5 +34,7 @@
 - Se eligió `better-sqlite3` con `drizzle-orm` y puertos asíncronos (`Promise<...>`) en `src/application/ports/` para facilitar una futura migración limpia a PostgreSQL.
 - `getDb()` en `src/infrastructure/db/client.ts` es perezoso para evitar creación de ficheros SQLite en disco durante tests en memoria (`:memory:`).
 - `normalizeCategoryName` colapsa múltiples espacios internos y convierte a minúsculas (`trim().replace(/\s+/g, ' ').toLowerCase()`) para garantizar unicidad y comparaciones limpias sin importar el casing ni espacios accidentales.
+- `SqliteCategoryRepository` mapea de forma robusta las entidades de dominio y filas de Drizzle, soportando filtros por `kind`, búsqueda por `normalizedName` y restricciones de unicidad a nivel de base de datos.
+
 
 
