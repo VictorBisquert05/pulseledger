@@ -6,6 +6,7 @@ import { createTransactionsRouter } from './routes/transactions.routes.js';
 import { createSubscriptionsRouter } from './routes/subscriptions.routes.js';
 import { createReportsRouter } from './routes/reports.routes.js';
 import { createCategoriesRouter } from './routes/categories.routes.js';
+import { createBudgetsRouter } from './routes/budgets.routes.js';
 
 export interface AppDependencies {
   transactionRepository?: TransactionRepository;
@@ -48,6 +49,7 @@ export function createApp(deps?: AppDependencies): Express {
   app.use('/subscriptions', createSubscriptionsRouter(getSubscriptionRepo()));
   app.use('/reports', createReportsRouter(getTransactionRepo()));
   app.use('/categories', createCategoriesRouter(getCategoryRepo(), getBudgetRepo()));
+  app.use('/budgets', createBudgetsRouter(getBudgetRepo(), getCategoryRepo(), getTransactionRepo()));
 
   // Manejador de rutas no encontradas y middleware centralizado de errores
   app.use(notFoundHandler);
@@ -55,6 +57,7 @@ export function createApp(deps?: AppDependencies): Express {
 
   return app;
 }
+
 
 
 
