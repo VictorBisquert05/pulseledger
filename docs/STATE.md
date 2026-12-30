@@ -1,47 +1,29 @@
-<!-- Función de este md: Fase actual, último commit, siguiente micro-tarea -->
-
 # Estado Actual — PulseLedger
 
 - **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
-- **Último commit:** feat(application): fix budget evaluation edge cases, add ConflictError, and repository ports
-- **Estado del repositorio:** MT-4.3 y MT-4.4 completadas. `typecheck`, `lint` y `test` en verde (95 tests pasando en 13 suites).
+- **Último commit:** feat(infra): add categories and budgets drizzle schema and migration 0001
+- **Estado del repositorio:** MT-4.5 completada. `typecheck`, `lint` y `test` en verde (96 tests pasando en 14 suites, incluyendo test de verificación de migraciones `0000` y `0001`).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
 - [x] Creación de `docs/SPEC.md` y `docs/STATE.md`.
 - [x] **Fase 0 — Cimientos:**
-  - Configuración raíz (`package.json`, `tsconfig.json`, `.gitignore`, `.clineignore`, `.env.example`).
-  - Calidad y testing (`eslint.config.mjs`, `.prettierrc`, `vitest.config.ts`).
-  - Estructura base de arquitectura (`src/domain/`, `src/application/`, `src/infrastructure/` con `.gitkeep`, y `src/interfaces/http/`).
-  - Servidor Express mínimo (`app.ts`, `server.ts`) con `GET /health` y test de integración en Vitest (`tests/interfaces/http/health.test.ts`).
+  - Configuración raíz, calidad y testing, estructura base y servidor Express mínimo.
 - [x] **Fase 1 — Dominio:**
-  - Primitivas de moneda, importes en céntimos y fechas (`src/domain/money.ts`).
-  - Conversión segura decimal a céntimos (`decimalToCents`) evitando multiplicaciones flotantes directas.
-  - Entidad `Transaction`, esquemas Zod y factoría `createTransaction` (`src/domain/transaction.ts`).
-  - Eliminación de `src/domain/.gitkeep`.
-  - Entidad `Subscription`, esquemas de validación Zod, factoría `createSubscription` y helper `getMonthlyEquivalentCents` (`src/domain/subscription.ts`).
-  - Cálculo de balance mensual puro con validación estricta de divisas y meses (`src/domain/monthly-balance.ts`).
-  - Punto de entrada público de dominio (`src/domain/index.ts`).
-  - Tests unitarios completos en `tests/domain/money.test.ts`, `tests/domain/transaction.test.ts`, `tests/domain/subscription.test.ts` y `tests/domain/monthly-balance.test.ts`.
+  - Primitivas de moneda, entidades `Transaction`, `Subscription`, balance mensual y pruebas unitarias.
 - [x] **Fase 2 — Persistencia con SQLite + Drizzle:**
-  - Puertos de repositorio en `src/application/ports/` (`SubscriptionRepository`, `TransactionRepository`) y `src/application/index.ts`.
-  - Esquema Drizzle (`subscriptions`, `transactions`), conexión SQLite con `PRAGMA foreign_keys = ON` y WAL (`client.ts`), migrador (`migrate.ts`) y migración inicial en `drizzle/`.
-  - Repositorios CRUD `SqliteSubscriptionRepository` y `SqliteTransactionRepository` (`src/infrastructure/repositories/`) y barrel `src/infrastructure/index.ts`.
-  - Tests de integración en memoria con migraciones aplicadas en `tests/infrastructure/db-helper.ts`, `tests/infrastructure/sqlite-subscription-repository.test.ts` y `tests/infrastructure/sqlite-transaction-repository.test.ts`.
+  - Puertos de repositorio, esquema Drizzle inicial, conexión SQLite y tests de repositorios.
 - [x] **Fase 3 — API REST (Completada):**
-  - Casos de uso de aplicación y validación Zod robusta en `src/application/use-cases/`.
-  - Middlewares HTTP centralizados (`async-handler.ts`, `error-handler.ts`) con formato de error JSON unificado `{ error: { code, message, details? } }`.
-  - Routers Express para `/transactions`, `/subscriptions` y `/reports/monthly-balance`.
-  - Helper de test HTTP (`test-app-helper.ts`) y suites de integración HTTP completas (`transactions.test.ts`, `subscriptions.test.ts`, `reports.test.ts`).
-  - Actualización de `server.ts` para aplicar migraciones automáticamente al arrancar el servidor real.
+  - Casos de uso, middlewares, routers Express y tests de integración HTTP.
 - [x] **Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso):**
-  - [x] **MT-4.1:** Dominio de Categorías: Entidad `Category`, `CategoryKindSchema` (`'expense' | 'income' | 'both'`), helper puro `normalizeCategoryName`, esquemas Zod (`CategorySchema`, `CreateCategorySchema`), factoría pura `createCategory` y suite unitaria en `tests/domain/category.test.ts`.
-  - [x] **MT-4.2:** Dominio de Presupuestos: Entidad `Budget`, `BudgetAlertStatusSchema` (`'ok' | 'warning' | 'exceeded'`), esquemas Zod (`BudgetSchema`, `CreateBudgetSchema`, `UpdateBudgetSchema`), factoría pura `createBudget` y suite unitaria en `tests/domain/budget.test.ts`.
-  - [x] **MT-4.3 — Dominio: Reglas de evaluación de consumo/alertas + barrel**: crear `src/domain/budget-evaluation.ts` con la lógica pura de cálculo de gasto y estado de alerta, actualizar `src/domain/index.ts` y crear tests en `tests/domain/budget-evaluation.test.ts`.
-  - [x] **MT-4.4:** Puertos de Aplicación y Errores: Añadida clase `ConflictError` (`code: 'CONFLICT'`) en `src/application/errors.ts`, creados los puertos `CategoryRepository` y `BudgetRepository` en `src/application/ports/` y exportados en el barrel.
+  - [x] **MT-4.1:** Dominio de Categorías (`Category`, `CategoryKindSchema`, `normalizeCategoryName`, `createCategory`).
+  - [x] **MT-4.2:** Dominio de Presupuestos (`Budget`, `BudgetAlertStatusSchema`, esquemas y `createBudget`).
+  - [x] **MT-4.3:** Dominio: Reglas de evaluación de consumo/alertas (`src/domain/budget-evaluation.ts`).
+  - [x] **MT-4.4:** Puertos de Aplicación y Errores (`ConflictError`, `CategoryRepository`, `BudgetRepository`).
+  - [x] **MT-4.5 — Infraestructura: Esquema Drizzle y migración `0001`**: tablas `categories` y `budgets` en `src/infrastructure/db/schema.ts`, migración SQLite `0001_dizzy_magik.sql` generada con éxito y test de verificación de migraciones.
 
 ## Siguiente micro-tarea
-- [ ] **MT-4.5 — Infraestructura: Esquema Drizzle y migración `0001`**: actualizar `src/infrastructure/db/schema.ts` con tablas `categories` y `budgets` y generar la migración Drizzle `0001_*.sql`.
+- [ ] **MT-4.6 — Infraestructura: Repositorio SQLite de Categorías**: implementar `SqliteCategoryRepository` implementando el puerto `CategoryRepository`.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.
@@ -51,4 +33,5 @@
 - Se eligió `better-sqlite3` con `drizzle-orm` y puertos asíncronos (`Promise<...>`) en `src/application/ports/` para facilitar una futura migración limpia a PostgreSQL.
 - `getDb()` en `src/infrastructure/db/client.ts` es perezoso para evitar creación de ficheros SQLite en disco durante tests en memoria (`:memory:`).
 - `normalizeCategoryName` colapsa múltiples espacios internos y convierte a minúsculas (`trim().replace(/\s+/g, ' ').toLowerCase()`) para garantizar unicidad y comparaciones limpias sin importar el casing ni espacios accidentales.
+
 
