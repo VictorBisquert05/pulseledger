@@ -1,8 +1,8 @@
 # Estado Actual — PulseLedger
 
 - **Fase actual:** Fase 4 — Categorías, presupuestos mensuales y alertas de umbral (en progreso)
-- **Último commit:** "feat(application): implement monthly budget evaluation use case and tests"
-- **Estado del repositorio:** MT-4.10 completada. `typecheck`, `lint` y `test` en verde (134 tests pasando en 19 suites, incluyendo evaluación de presupuestos y alertas).
+- **Último commit:** "feat(http): add categories routes, conflict error mapping, and integration tests"
+- **Estado del repositorio:** MT-4.11 completada. `typecheck`, `lint` y `test` en verde (142 tests pasando en 20 suites, cubriendo CRUD de categorías, filtrado por `kind`, códigos `201`, `400`, `404` y `409` por conflicto de nombre y bloqueo de borrado por presupuestos asociados).
 
 ## Completado
 - [x] Definición de producto, stack y arquitectura.
@@ -26,9 +26,10 @@
   - [x] **MT-4.8:** Casos de uso de Categorías (`createCategoryUseCase`, `listCategoriesUseCase`, `getCategoryByIdUseCase`, `updateCategoryUseCase`, `deleteCategoryUseCase` con validación de duplicados y presupuestos asociados).
   - [x] **MT-4.9:** Casos de uso de Presupuestos (`createBudgetUseCase`, `listBudgetsUseCase`, `getBudgetByIdUseCase`, `updateBudgetUseCase`, `deleteBudgetUseCase` con validación de existencia de categoría, unicidad de tupla `(categoryId, yearMonth, currency)`, filtros y borrado).
   - [x] **MT-4.10:** Caso de uso de evaluación de presupuestos mensuales y alertas (`evaluateMonthlyBudgetsUseCase` con filtrado estricto por divisa y tests unitarios).
+  - [x] **MT-4.11:** Controladores y Endpoints HTTP de Categorías (CRUD completo en `src/interfaces/http/routes/categories.routes.ts`, integración en `app.ts` y tests de integración HTTP en `tests/interfaces/http/categories.test.ts`).
 
 ## Siguiente micro-tarea
-- [ ] **MT-4.11 — Controladores y Endpoints HTTP de Presupuestos y Alertas**: implementar validadores HTTP, controladores Express, rutas y tests de integración HTTP para presupuestos y alertas.
+- [ ] **MT-4.12 — Controladores y Endpoints HTTP de Presupuestos y Alertas**: implementar validadores HTTP, controladores Express, rutas y tests de integración HTTP para presupuestos y alertas.
 
 ## Notas / Decisiones tomadas
 - Se seleccionó `tsx` como runner de desarrollo local (`dev`: `tsx watch src/interfaces/http/server.ts`) por compatibilidad directa con ESM/NodeNext.

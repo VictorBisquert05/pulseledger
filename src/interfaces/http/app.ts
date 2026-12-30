@@ -1,14 +1,17 @@
 import express, { type Express } from 'express';
-import { TransactionRepository, SubscriptionRepository } from '../../application/ports/index.js';
-import { SqliteTransactionRepository, SqliteSubscriptionRepository } from '../../infrastructure/index.js';
+import { TransactionRepository, SubscriptionRepository, CategoryRepository, BudgetRepository } from '../../application/ports/index.js';
+import { SqliteTransactionRepository, SqliteSubscriptionRepository, SqliteCategoryRepository, SqliteBudgetRepository } from '../../infrastructure/index.js';
 import { notFoundHandler, errorHandler } from './middlewares/error-handler.js';
 import { createTransactionsRouter } from './routes/transactions.routes.js';
 import { createSubscriptionsRouter } from './routes/subscriptions.routes.js';
 import { createReportsRouter } from './routes/reports.routes.js';
+import { createCategoriesRouter } from './routes/categories.routes.js';
 
 export interface AppDependencies {
   transactionRepository?: TransactionRepository;
   subscriptionRepository?: SubscriptionRepository;
+  categoryRepository?: CategoryRepository;
+  budgetRepository?: BudgetRepository;
 }
 
 export function createApp(deps?: AppDependencies): Express {
@@ -25,6 +28,14 @@ export function createApp(deps?: AppDependencies): Express {
     return deps?.subscriptionRepository ?? new SqliteSubscriptionRepository();
   };
 
+  const getCategoryRepo = (): CategoryRepository => {
+    return deps?.categoryRepository ?? new SqliteCategoryRepository();
+  };
+
+  const getBudgetRepo = (): BudgetRepository => {
+    return deps?.budgetRepository ?? new SqliteBudgetRepository();
+  };
+
   app.get('/health', (_req, res) => {
     res.status(200).json({
       status: 'ok',
@@ -36,6 +47,7 @@ export function createApp(deps?: AppDependencies): Express {
   app.use('/transactions', createTransactionsRouter(getTransactionRepo(), getSubscriptionRepo()));
   app.use('/subscriptions', createSubscriptionsRouter(getSubscriptionRepo()));
   app.use('/reports', createReportsRouter(getTransactionRepo()));
+  app.use('/categories', createCategoriesRouter(getCategoryRepo(), getBudgetRepo()));
 
   // Manejador de rutas no encontradas y middleware centralizado de errores
   app.use(notFoundHandler);
@@ -43,6 +55,7 @@ export function createApp(deps?: AppDependencies): Express {
 
   return app;
 }
+
 
 
 

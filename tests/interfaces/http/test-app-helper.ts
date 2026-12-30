@@ -4,6 +4,8 @@ import { createApp } from '../../../src/interfaces/http/app.js';
 import { createTestDatabase, TestDatabaseContext } from '../../../tests/infrastructure/db-helper.js';
 import { SqliteTransactionRepository } from '../../../src/infrastructure/repositories/sqlite-transaction-repository.js';
 import { SqliteSubscriptionRepository } from '../../../src/infrastructure/repositories/sqlite-subscription-repository.js';
+import { SqliteCategoryRepository } from '../../../src/infrastructure/repositories/sqlite-category-repository.js';
+import { SqliteBudgetRepository } from '../../../src/infrastructure/repositories/sqlite-budget-repository.js';
 
 export interface TestAppEnvironment {
   baseUrl: string;
@@ -11,6 +13,8 @@ export interface TestAppEnvironment {
   dbContext: TestDatabaseContext;
   transactionRepository: SqliteTransactionRepository;
   subscriptionRepository: SqliteSubscriptionRepository;
+  categoryRepository: SqliteCategoryRepository;
+  budgetRepository: SqliteBudgetRepository;
   cleanup: () => Promise<void>;
 }
 
@@ -18,10 +22,14 @@ export async function createTestApp(): Promise<TestAppEnvironment> {
   const dbContext = createTestDatabase();
   const transactionRepository = new SqliteTransactionRepository(dbContext.db);
   const subscriptionRepository = new SqliteSubscriptionRepository(dbContext.db);
+  const categoryRepository = new SqliteCategoryRepository(dbContext.db);
+  const budgetRepository = new SqliteBudgetRepository(dbContext.db);
 
   const app = createApp({
     transactionRepository,
     subscriptionRepository,
+    categoryRepository,
+    budgetRepository,
   });
 
   const server = await new Promise<Server>((resolve) => {
@@ -52,6 +60,9 @@ export async function createTestApp(): Promise<TestAppEnvironment> {
     dbContext,
     transactionRepository,
     subscriptionRepository,
+    categoryRepository,
+    budgetRepository,
     cleanup,
   };
 }
+

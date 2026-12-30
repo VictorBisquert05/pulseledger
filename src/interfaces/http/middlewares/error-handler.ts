@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
-import { AppError, NotFoundError, ValidationError } from '../../../application/errors.js';
+import { AppError, NotFoundError, ValidationError, ConflictError } from '../../../application/errors.js';
 
 interface ErrorResponseBody {
   error: {
@@ -81,6 +81,17 @@ export function errorHandler(
     return;
   }
 
+  // ConflictError de aplicación (409)
+  if (err instanceof ConflictError) {
+    res.status(409).json({
+      error: {
+        code: err.code,
+        message: err.message,
+      },
+    });
+    return;
+  }
+
   // Otros AppError personalizados
   if (err instanceof AppError) {
     res.status(400).json({
@@ -101,5 +112,6 @@ export function errorHandler(
     },
   });
 }
+
 
 
